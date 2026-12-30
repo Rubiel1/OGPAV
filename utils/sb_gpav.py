@@ -279,7 +279,7 @@ def sb_gpav(
     # Use incremental builder for blocks too.
     # Assumes sequential block IDs are topological order (which they are by segment ordering).
     block_indices = list(range(B_total))
-    G_blocks = _build_dag_incrementally(block_indices, check_block_precedence, assume_component_wise)
+    G_blocks = _build_dag_incrementally(block_indices, check_block_precedence, assume_component_wise=False)
         
     # 4. Global GPAV on blocks
     Y_blocks = np.array([b.value for b in all_blocks])
